@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rs web deves — Minimalist Stays & West Bengal Getaways</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-stone-900 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== MINIMALIST STICKY HEADER ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Wordmark -->
+                <a href="#" class="flex items-center gap-2 text-stone-900 tracking-tight">
+                    <span class="font-semibold text-lg">Rs web deves</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-stone-500">
+                    <a href="#destinations" class="hover:text-stone-900 transition-colors">Destinations</a>
+                    <a href="#packages" class="hover:text-stone-900 transition-colors">Picnic Packages</a>
+                    <a href="#promise" class="hover:text-stone-900 transition-colors">Promise</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openTripsModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-stone-200 bg-white text-xs font-medium text-stone-700 hover:border-stone-400 transition-colors">
+                        <span>My Trips</span>
+                        <span id="trip-badge" class="hidden bg-stone-900 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                    <button id="auth-btn" onclick="openAuthModal()" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition-colors">
+                        Sign In
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-stone-600 hover:text-stone-900">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 px-5 py-4 space-y-3 text-sm">
+            <a href="#destinations" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-600 hover:text-stone-900">Destinations</a>
+            <a href="#packages" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-600 hover:text-stone-900">Picnic Packages</a>
+            <a href="#promise" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-600 hover:text-stone-900">Our Promise</a>
+            <button id="mobile-auth-btn" onclick="openAuthModal(); toggleMobileMenu()" class="w-full py-2.5 rounded-full bg-stone-900 text-white text-xs font-medium mt-2">
+                Sign In
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO & MINIMALIST SEARCH ==================== -->
+    <section class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 max-w-6xl mx-auto">
+        <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-stone-400 mb-4">Curated Escapes • West Bengal & Beyond</p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-stone-900 leading-[1.12]">
+                Quiet coastlines, misty hills & riverside picnics.
+            </h1>
+            <p class="text-stone-500 text-base sm:text-lg font-light mt-5 leading-relaxed">
+                Thoughtfully selected stays in Puri, Digha, Kashmir, and serene day-picnic retreats across West Bengal.
+            </p>
+        </div>
+
+        <!-- Minimalist Search Widget -->
+        <div id="search-widget" class="mt-12 bg-white border border-stone-200 rounded-2xl p-2 sm:p-3 shadow-sm">
+            <!-- Minimalist Mode Switcher (No Flights) -->
+            <div class="flex items-center gap-1 px-2 pt-1 pb-3 border-b border-stone-100">
+                <button onclick="switchSearchTab('stays')" id="tab-stays" class="search-tab px-4 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white transition-all">
+                    Stays
+                </button>
+                <button onclick="switchSearchTab('packages')" id="tab-packages" class="search-tab px-4 py-1.5 rounded-full text-xs font-medium text-stone-500 hover:text-stone-900 transition-all">
+                    Picnic Spots & Packages
+                </button>
+            </div>
+
+            <!-- Search Form -->
+            <form onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-3 items-center">
+                <!-- Destination Input -->
+                <div class="md:col-span-5 px-3 py-1.5">
+                    <label class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Destination</label>
+                    <input type="text" id="search-destination" placeholder="Puri, Digha, Kashmir, Taki, Santiniketan..." class="w-full text-sm text-stone-900 placeholder-stone-400 bg-transparent focus:outline-none">
+                </div>
+
+                <!-- Check-in Date -->
+                <div class="md:col-span-3 px-3 py-1.5 border-t md:border-t-0 md:border-l border-stone-100">
+                    <label id="date-label" class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Check-in Date</label>
+                    <input type="date" id="search-checkin" class="w-full text-sm text-stone-700 bg-transparent focus:outline-none">
+                </div>
+
+                <!-- Guests -->
+                <div class="md:col-span-2 px-3 py-1.5 border-t md:border-t-0 md:border-l border-stone-100">
+                    <label class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Guests</label>
+                    <select id="search-guests" class="w-full text-sm text-stone-700 bg-transparent focus:outline-none">
+                        <option value="2" selected>2 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="6">6 Guests (Group)</option>
+                        <option value="10">10+ Picnic Group</option>
+                    </select>
+                </div>
+
+                <!-- Submit -->
+                <div class="md:col-span-2 p-1">
+                    <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-medium transition-colors">
+                        Search
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Subtle Quick Links -->
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-400">
+            <span>Popular:</span>
+            <button onclick="quickSearch('Puri')" class="hover:text-stone-900 underline underline-offset-4 transition-colors">Puri</button>
+            <span>·</span>
+            <button onclick="quickSearch('Digha')" class="hover:text-stone-900 underline underline-offset-4 transition-colors">Digha</button>
+            <span>·</span>
+            <button onclick="quickSearch('Kashmir')" class="hover:text-stone-900 underline underline-offset-4 transition-colors">Kashmir</button>
+            <span>·</span>
+            <button onclick="quickSearch('Santiniketan')" class="hover:text-stone-900 underline underline-offset-4 transition-colors">Santiniketan</button>
+            <span>·</span>
+            <button onclick="quickSearch('Taki')" class="hover:text-stone-900 underline underline-offset-4 transition-colors">Taki</button>
+            <span>·</span>
+            <button onclick="quickSearch('Garchumuk')" class="hover:text-stone-900 underline underline-offset-4 transition-colors">Garchumuk</button>
+        </div>
+    </section>
+
+    <!-- ==================== DESTINATIONS & PICNIC SPOTS GRID ==================== -->
+    <section id="destinations" class="py-16 sm:py-24 border-t border-stone-200/80 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-stone-400">Destinations</p>
+                <h2 class="text-2xl sm:text-3xl font-light tracking-tight text-stone-900 mt-1">Handpicked Stays & Picnic Retreats</h2>
+            </div>
+
+            <!-- Minimalist Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="filterDestinations('All')" data-cat="All" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white transition-all whitespace-nowrap">
+                    All
+                </button>
+                <button onclick="filterDestinations('Beaches')" data-cat="Beaches" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:border-stone-400 transition-all whitespace-nowrap">
+                    Beaches
+                </button>
+                <button onclick="filterDestinations('Hills')" data-cat="Hills" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:border-stone-400 transition-all whitespace-nowrap">
+                    Hills
+                </button>
+                <button onclick="filterDestinations('Picnic Spots')" data-cat="Picnic Spots" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:border-stone-400 transition-all whitespace-nowrap">
+                    West Bengal Picnic Spots
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Filter Notice -->
+        <div id="search-status-bar" class="hidden mb-8 py-3 px-4 rounded-xl bg-white border border-stone-200 flex items-center justify-between text-xs text-stone-600">
+            <span id="search-status-text">Showing filtered results</span>
+            <button onclick="resetFilters()" class="text-stone-900 font-medium underline underline-offset-4">Reset</button>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== CURATED DAY-PICNIC & STAY PACKAGES ==================== -->
+    <section id="packages" class="py-16 sm:py-24 bg-white border-t border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-xl mb-12">
+                <p class="text-xs uppercase tracking-[0.2em] text-stone-400">Curated Bundles</p>
+                <h2 class="text-2xl sm:text-3xl font-light tracking-tight text-stone-900 mt-1">Weekend & Day-Picnic Packages</h2>
+                <p class="text-sm text-stone-500 font-light mt-2">All-inclusive riverside bungalows, coastal cottages, and Himalayan houseboats.</p>
+            </div>
+
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MINIMALIST VALUE PROPOSITION ==================== -->
+    <section id="promise" class="py-16 sm:py-24 border-t border-stone-200/80 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="space-y-2">
+                <span class="text-xs font-mono text-stone-400">01</span>
+                <h3 class="text-base font-medium text-stone-900">Transparent INR Pricing</h3>
+                <p class="text-sm text-stone-500 font-light leading-relaxed">No hidden platform fees or surprise surcharges. What you see is the exact amount you pay.</p>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs font-mono text-stone-400">02</span>
+                <h3 class="text-base font-medium text-stone-900">Verified Local Hosts</h3>
+                <p class="text-sm text-stone-500 font-light leading-relaxed">Every riverside garden in Taki, cottage in Puri, and houseboat in Srinagar is personally inspected.</p>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs font-mono text-stone-400">03</span>
+                <h3 class="text-base font-medium text-stone-900">Flexible Rescheduling</h3>
+                <p class="text-sm text-stone-500 font-light leading-relaxed">Plans change. Modify your stay or picnic date up to 48 hours prior at zero extra cost.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MINIMALIST FOOTER ==================== -->
+    <footer class="border-t border-stone-200 bg-white py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <span class="font-semibold text-base text-stone-900">Rs web deves</span>
+                <p class="text-xs text-stone-400 mt-1">© 2026 Rs web deves. Minimalist stays & West Bengal picnic getaways. All prices in INR (₹).</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 text-xs text-stone-500">
+                <a href="#destinations" class="hover:text-stone-900 transition-colors">Puri & Digha</a>
+                <a href="#destinations" class="hover:text-stone-900 transition-colors">Kashmir</a>
+                <a href="#destinations" class="hover:text-stone-900 transition-colors">WB Picnic Spots</a>
+                <span class="text-stone-300">|</span>
+                <span class="font-medium text-stone-700">🇮🇳 INR (₹)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/40 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden border border-stone-200 shadow-xl my-8">
+            <div class="relative h-48 bg-stone-100">
+                <img id="modal-img" src="" alt="Destination" class="w-full h-full object-cover">
+                <button onclick="closeBookingModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-stone-900 flex items-center justify-center hover:bg-white transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Form View -->
+            <div id="modal-booking-form" class="p-6 sm:p-7 space-y-5">
+                <div>
+                    <p id="modal-location" class="text-[11px] uppercase tracking-widest text-stone-400">Location</p>
+                    <h3 id="modal-title" class="text-xl font-medium text-stone-900 mt-0.5">Title</h3>
+                </div>
+
+                <ul id="modal-highlights" class="space-y-1.5 text-xs text-stone-600 border-y border-stone-100 py-4">
+                    <!-- Injected via JS -->
+                </ul>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Date</label>
+                        <input type="date" id="modal-date" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-800 focus:outline-none focus:border-stone-900">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Guests</label>
+                        <select id="modal-guests" onchange="updateModalTotal()" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs text-stone-800 focus:outline-none focus:border-stone-900">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="10">10 Guests</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-stone-400 block">Total Payable</span>
+                        <span id="modal-total-price" class="text-xl font-semibold text-stone-900">₹4,998</span>
+                        <span id="modal-per-person" class="text-[11px] text-stone-400 ml-1">(₹2,499 / guest)</span>
+                    </div>
+                    <button onclick="confirmBooking()" class="px-6 py-3 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-medium transition-colors">
+                        Confirm Booking
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirmation View -->
+            <div id="modal-confirmation-view" class="hidden p-8 text-center space-y-4">
+                <div class="w-10 h-10 rounded-full bg-stone-100 text-stone-900 flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-medium text-stone-900">Booking Confirmed</h3>
+                <p id="confirmation-summary" class="text-xs text-stone-500 leading-relaxed max-w-xs mx-auto"></p>
+                <p class="text-[11px] font-mono text-stone-400">Ref: <span id="booking-ref" class="text-stone-900">RSWD-1029</span></p>
+                <div class="pt-3 flex justify-center gap-2">
+                    <button onclick="closeBookingModal(); openTripsModal();" class="px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs font-medium">
+                        View My Trips
+                    </button>
+                    <button onclick="closeBookingModal()" class="px-5 py-2.5 rounded-full border border-stone-200 text-stone-700 text-xs font-medium">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MY TRIPS DRAWER ==================== -->
+    <div id="trips-modal" class="fixed inset-0 z-50 hidden items-center justify-end bg-stone-950/30 backdrop-blur-xs">
+        <div class="bg-white w-full max-w-md h-full p-6 sm:p-8 flex flex-col justify-between border-l border-stone-200 overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+                    <h3 class="text-base font-medium text-stone-900">My Trips</h3>
+                    <button onclick="closeTripsModal()" class="p-1.5 text-stone-400 hover:text-stone-900">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div id="booked-trips-list" class="mt-6 space-y-4">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <button onclick="closeTripsModal()" class="w-full py-3 rounded-full border border-stone-200 text-xs font-medium text-stone-700 hover:border-stone-900 transition-colors mt-6">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== SIGN IN MODAL ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 sm:p-7 border border-stone-200 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-900">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <h3 class="text-lg font-medium text-stone-900">Sign In</h3>
+            <p class="text-xs text-stone-500 mt-1 mb-5">Access your saved stays and picnic passes.</p>
+            <form onsubmit="handleSignIn(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Name</label>
+                    <input type="text" id="auth-name" required value="Aarav Sen" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:border-stone-900">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-stone-400 mb-1">Email</label>
+                    <input type="email" required value="aarav.sen@example.in" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:border-stone-900">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-stone-900 text-white text-xs uppercase tracking-widest font-medium hover:bg-stone-800 transition-colors">
+                    Continue
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MINIMALIST TOAST ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-stone-900 text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-md">
+            <span id="toast-message">Updated</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Format INR helper
+        function formatINR(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        // Curated Destinations: Puri, Digha, Kashmir & West Bengal Picnic Spots
+        const destinationsData = [
+            {
+                id: 1,
+                name: "Puri, Odisha",
+                category: "Beaches",
+                subtitle: "Golden Beach & Temple Heritage",
+                price: 3499,
+                unit: "night",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+                description: "Sea-facing boutique stays along Marine Drive, morning walks by the Bay of Bengal, and Konark excursions."
+            },
+            {
+                id: 2,
+                name: "Digha & Mandarmani, WB",
+                category: "Beaches",
+                subtitle: "Quiet Casuarina Coastline",
+                price: 2799,
+                unit: "night",
+                image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+                description: "Breezy coastal cottages near New Digha and Shankarpur, ideal for relaxed weekend drives from Kolkata."
+            },
+            {
+                id: 3,
+                name: "Kashmir Valley",
+                category: "Hills",
+                subtitle: "Srinagar, Gulmarg & Pahalgam",
+                price: 8999,
+                unit: "night",
+                image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80",
+                description: "Cedarwood houseboats on Dal Lake, pine-fringed meadows in Pahalgam, and snow-dusted Himalayan peaks."
+            },
+            {
+                id: 4,
+                name: "Taki & Ichamati River, WB",
+                category: "Picnic Spots",
+                subtitle: "Border Riverside Picnic Retreat",
+                price: 1199,
+                unit: "person",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+                description: "Private riverside lawn access, country boat rides on the Ichamati, and traditional Bengali lunch spreads."
+            },
+            {
+                id: 5,
+                name: "Santiniketan & Sonajhuri, WB",
+                category: "Picnic Spots",
+                subtitle: "Red Soil & Sal Forest Retreat",
+                price: 2499,
+                unit: "night",
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
+                description: "Earthy courtyard stays beside Khoai forest, Saturday haat folk music, and serene Kopai river mornings."
+            },
+            {
+                id: 6,
+                name: "Garchumuk & Deulti, WB",
+                category: "Picnic Spots",
+                subtitle: "Hooghly-Damodar Confluence Spot",
+                price: 999,
+                unit: "person",
+                image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80",
+                description: "Lush 58-gate barrage gardens and quiet riverbank picnic bungalows just 60 km from Kolkata."
+            }
+        ];
+
+        // Curated Packages (Weekend & Day Picnic Bundles)
+        const packagesData = [
+            {
+                id: 'pkg-taki',
+                title: "Taki Ichamati Day-Picnic & Boat Pass",
+                location: "Taki, North 24 Parganas, WB",
+                duration: "Full Day (9 AM – 5 PM)",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+                highlights: [
+                    "Reserved private garden pavilion by Ichamati river",
+                    "Morning tea, snacks & traditional Bengali thali lunch",
+                    "1-hour private country boat ride & Golpata forest walk"
+                ]
+            },
+            {
+                id: 'pkg-puri',
+                title: "Puri & Konark Coastal Weekend",
+                location: "Puri, Odisha",
+                duration: "3 Days / 2 Nights",
+                price: 6499,
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+                highlights: [
+                    "2 nights in minimalist sea-view room at Puri",
+                    "Daily breakfast & private cab to Konark Sun Temple",
+                    "Chilika Lake dolphin-spotting boat excursion"
+                ]
+            },
+            {
+                id: 'pkg-kashmir',
+                title: "Kashmir Dal Lake & Pahalgam Escape",
+                location: "Srinagar & Pahalgam, J&K",
+                duration: "5 Days / 4 Nights",
+                price: 24999,
+                image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80",
+                highlights: [
+                    "2 nights heritage houseboat + 2 nights Pahalgam cottage",
+                    "Sunset Shikara ride on Dal Lake",
+                    "Private chauffeur for Gulmarg & Betaab Valley"
+                ]
+            }
+        ];
+
+        // State
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let selectedPackage = null;
+        let bookedTrips = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const nextWeekend = new Date();
+            nextWeekend.setDate(nextWeekend.getDate() + 5);
+            const defaultDate = nextWeekend.toISOString().split('T')[0];
+
+            document.getElementById('search-checkin').value = defaultDate;
+            document.getElementById('modal-date').value = defaultDate;
+
+            renderDestinations();
+            renderPackages();
+            renderBookedTrips();
+            lucide.createIcons();
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function switchSearchTab(tab) {
+            document.querySelectorAll('.search-tab').forEach(btn => {
+                btn.className = 'search-tab px-4 py-1.5 rounded-full text-xs font-medium text-stone-500 hover:text-stone-900 transition-all';
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.className = 'search-tab px-4 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white transition-all';
+            }
+
+            const dateLabel = document.getElementById('date-label');
+            if (tab === 'packages') {
+                dateLabel.textContent = 'Picnic / Trip Date';
+                filterDestinations('Picnic Spots');
+            } else {
+                dateLabel.textContent = 'Check-in Date';
+                filterDestinations('All');
+            }
+        }
+
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const val = document.getElementById('search-destination').value.trim();
+            searchQuery = val;
+            activeCategory = 'All';
+            updateCategoryPills();
+            renderDestinations();
+
+            const statusBar = document.getElementById('search-status-bar');
+            const statusText = document.getElementById('search-status-text');
+            if (val) {
+                statusBar.classList.remove('hidden');
+                statusText.textContent = `Showing results for "${val}"`;
+            } else {
+                statusBar.classList.add('hidden');
+            }
+            document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickSearch(place) {
+            document.getElementById('search-destination').value = place;
+            searchQuery = place;
+            activeCategory = 'All';
+            updateCategoryPills();
+            renderDestinations();
+
+            const statusBar = document.getElementById('search-status-bar');
+            document.getElementById('search-status-text').textContent = `Showing results for "${place}"`;
+            statusBar.classList.remove('hidden');
+            document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterDestinations(cat) {
+            activeCategory = cat;
+            searchQuery = '';
+            document.getElementById('search-destination').value = '';
+            document.getElementById('search-status-bar').classList.add('hidden');
+            updateCategoryPills();
+            renderDestinations();
+        }
+
+        function resetFilters() {
+            filterDestinations('All');
+        }
+
+        function updateCategoryPills() {
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                if (pill.dataset.cat === activeCategory) {
+                    pill.className = 'cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-stone-900 text-white transition-all whitespace-nowrap';
+                } else {
+                    pill.className = 'cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white text-stone-600 border border-stone-200 hover:border-stone-400 transition-all whitespace-nowrap';
+                }
+            });
+        }
+
+        function renderDestinations() {
+            const grid = document.getElementById('destinations-grid');
+            const filtered = destinationsData.filter(d => {
+                const matchCat = activeCategory === 'All' || d.category === activeCategory;
+                const matchQuery = !searchQuery ||
+                    d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    d.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    d.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center border border-stone-200 rounded-2xl bg-white">
+                        <p class="text-sm text-stone-500">No matching stays or picnic spots found.</p>
+                        <button onclick="resetFilters()" class="mt-3 text-xs font-medium underline underline-offset-4 text-stone-900">View all places</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(dest => `
+                <article class="group flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 mb-4">
+                            <img 
+                                src="${dest.image}" 
+                                onerror="this.src='https://placehold.co/800x600/e7e5e4/44403c?text=${encodeURIComponent(dest.name)}'"
+                                alt="${dest.name}" 
+                                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                            />
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] uppercase tracking-wider font-medium text-stone-800">
+                                ${dest.category}
+                            </span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="text-base font-medium text-stone-900">${dest.name}</h3>
+                            <span class="text-sm font-medium text-stone-900 shrink-0">${formatINR(dest.price)}<span class="text-xs font-light text-stone-400"> / ${dest.unit}</span></span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-0.5">${dest.subtitle}</p>
+                        <p class="text-xs text-stone-500 font-light mt-2.5 leading-relaxed">${dest.description}</p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center justify-between">
+                        <button onclick="openDestinationQuickBook('${dest.name}', ${dest.price}, '${dest.image}', '${dest.subtitle}')" class="text-xs font-medium text-stone-900 hover:text-stone-600 inline-flex items-center gap-1.5 transition-colors">
+                            <span>Reserve</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            grid.innerHTML = packagesData.map(pkg => `
+                <div class="border border-stone-200 rounded-2xl overflow-hidden flex flex-col justify-between bg-stone-50/40">
+                    <div>
+                        <div class="aspect-[16/10] bg-stone-200 overflow-hidden">
+                            <img 
+                                src="${pkg.image}" 
+                                onerror="this.src='https://placehold.co/800x500/e7e5e4/44403c?text=${encodeURIComponent(pkg.title)}'"
+                                alt="${pkg.title}" 
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="p-6">
+                            <p class="text-[10px] uppercase tracking-widest text-stone-400">${pkg.duration}</p>
+                            <h3 class="text-base font-medium text-stone-900 mt-1">${pkg.title}</h3>
+                            <p class="text-xs text-stone-500 mt-0.5">${pkg.location}</p>
+
+                            <ul class="mt-4 space-y-1.5 text-xs text-stone-600 font-light">
+                                ${pkg.highlights.map(h => `<li>• ${h}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-stone-200/70 flex items-center justify-between bg-white">
+                        <div>
+                            <span class="text-base font-semibold text-stone-900">${formatINR(pkg.price)}</span>
+                            <span class="text-[11px] text-stone-400"> / guest</span>
+                        </div>
+                        <button onclick="openPackageModal('${pkg.id}')" class="px-4 py-2 rounded-full border border-stone-900 text-xs font-medium text-stone-900 hover:bg-stone-900 hover:text-white transition-colors">
+                            Book
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openPackageModal(pkgId) {
+            const pkg = packagesData.find(p => p.id === pkgId);
+            if (!pkg) return;
+            selectedPackage = pkg;
+
+            document.getElementById('modal-img').src = pkg.image;
+            document.getElementById('modal-location').textContent = `${pkg.location} • ${pkg.duration}`;
+            document.getElementById('modal-title').textContent = pkg.title;
+            document.getElementById('modal-highlights').innerHTML = pkg.highlights.map(h => `<li>• ${h}</li>`).join('');
+
+            document.getElementById('modal-booking-form').classList.remove('hidden');
+            document.getElementById('modal-confirmation-view').classList.add('hidden');
+            updateModalTotal();
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openDestinationQuickBook(name, price, image, subtitle) {
+            selectedPackage = {
+                id: 'dest-' + Date.now(),
+                title: name,
+                location: subtitle,
+                price: price,
+                image: image,
+                highlights: [
+                    "Verified stay or private riverside picnic access",
+                    "Complimentary welcome refreshments",
+                    "Flexible 48-hour free rescheduling"
+                ]
+            };
+
+            document.getElementById('modal-img').src = image;
+            document.getElementById('modal-location').textContent = subtitle;
+            document.getElementById('modal-title').textContent = name;
+            document.getElementById('modal-highlights').innerHTML = selectedPackage.highlights.map(h => `<li>• ${h}</li>`).join('');
+
+            document.getElementById('modal-booking-form').classList.remove('hidden');
+            document.getElementById('modal-confirmation-view').classList.add('hidden');
+            updateModalTotal();
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateModalTotal() {
+            if (!selectedPackage) return;
+            const guests = parseInt(document.getElementById('modal-guests').value, 10) || 2;
+            const total = selectedPackage.price * guests;
+            document.getElementById('modal-total-price').textContent = formatINR(total);
+            document.getElementById('modal-per-person').textContent = `(${formatINR(selectedPackage.price)} / guest)`;
+        }
+
+        function confirmBooking() {
+            if (!selectedPackage) return;
+            const date = document.getElementById('modal-date').value || '2026-12-15';
+            const guests = parseInt(document.getElementById('modal-guests').value, 10) || 2;
+            const total = selectedPackage.price * guests;
+            const ref = 'RSWD-' + Math.floor(1000 + Math.random() * 9000);
+
+            bookedTrips.unshift({
+                ref,
+                title: selectedPackage.title,
+                date,
+                guests,
+                total,
+                image: selectedPackage.image
+            });
+
+            updateTripBadges();
+            renderBookedTrips();
+
+            document.getElementById('booking-ref').textContent = ref;
+            document.getElementById('confirmation-summary').textContent = `${selectedPackage.title} for ${guests} guest${guests > 1 ? 's' : ''} on ${date}.`;
+
+            document.getElementById('modal-booking-form').classList.add('hidden');
+            document.getElementById('modal-confirmation-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateTripBadges() {
+            const badge = document.getElementById('trip-badge');
+            if (bookedTrips.length > 0) {
+                badge.textContent = bookedTrips.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderBookedTrips() {
+            const list = document.getElementById('booked-trips-list');
+            if (bookedTrips.length === 0) {
+                list.innerHTML = `<p class="text-xs text-stone-400 py-8 text-center">No upcoming stays or picnic bookings yet.</p>`;
+                return;
+            }
+
+            list.innerHTML = bookedTrips.map((trip, i) => `
+                <div class="p-4 rounded-xl border border-stone-200 space-y-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-mono text-stone-400">${trip.ref}</span>
+                            <h4 class="text-sm font-medium text-stone-900">${trip.title}</h4>
+                            <p class="text-xs text-stone-500 mt-0.5">${trip.date} • ${trip.guests} Guest${trip.guests > 1 ? 's' : ''}</p>
+                        </div>
+                        <span class="text-sm font-semibold text-stone-900">${formatINR(trip.total)}</span>
+                    </div>
+                    <div class="pt-2 border-t border-stone-100 flex justify-end">
+                        <button onclick="cancelTrip(${i})" class="text-[11px] text-stone-400 hover:text-stone-900 underline underline-offset-4">Cancel</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cancelTrip(i) {
+            bookedTrips.splice(i, 1);
+            updateTripBadges();
+            renderBookedTrips();
+            showToast('Booking cancelled');
+        }
+
+        function openTripsModal() {
+            renderBookedTrips();
+            const modal = document.getElementById('trips-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTripsModal() {
+            const modal = document.getElementById('trips-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const name = document.getElementById('auth-name').value.trim() || 'Guest';
+            document.getElementById('auth-btn').textContent = name.split(' ')[0];
+            document.getElementById('mobile-auth-btn').textContent = `Signed in as ${name}`;
+            closeAuthModal();
+            showToast(`Signed in as ${name}`);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
